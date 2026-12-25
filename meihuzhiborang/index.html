@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>媚狐直播_互动才艺直播间_魅狐娱乐直播平台</title>
+<meta name="description" content="媚狐直播是专注才艺互动的生活娱乐直播平台，提供高清直播间、主播榜单、活动资讯与粉丝互动玩法，打造轻松有趣的观看体验。">
+<meta name="keywords" content="媚狐直播,才艺直播,互动直播,娱乐直播平台">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="媚狐直播_互动才艺直播间_魅狐娱乐直播平台">
+<meta property="og:description" content="媚狐直播是专注才艺互动的生活娱乐直播平台，提供高清直播间、主播榜单、活动资讯与粉丝互动玩法。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#6b2fd6;
+  --brand-2:#b23fd0;
+  --brand-3:#f0568c;
+  --ink:#191431;
+  --ink-2:#4a4463;
+  --ink-3:#7b7590;
+  --line:#e6e2f2;
+  --bg:#f6f4fd;
+  --card:#ffffff;
+  --ok:#1fa97a;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(70,40,150,.10);
+  --shadow-lg:0 18px 44px rgba(70,40,150,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.7;
+  font-size:clamp(15px,.95rem + .2vw,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;border-radius:8px}
+::selection{background:var(--brand-2);color:#fff}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:saturate(160%) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:.65rem 0}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.2rem;letter-spacing:.5px}
+.logo-mark{
+  width:36px;height:36px;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--brand-3));
+  color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:800;
+  box-shadow:0 6px 16px rgba(107,47,214,.35);
+}
+.logo span.grad{
+  background:linear-gradient(90deg,var(--brand),var(--brand-3));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.nav-toggle{
+  display:none;width:44px;height:44px;border:1px solid var(--line);background:#fff;
+  border-radius:12px;font-size:1.2rem;line-height:1;color:var(--ink);
+}
+.main-nav ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0;align-items:center}
+.main-nav a{
+  display:block;padding:.5rem .8rem;border-radius:10px;color:var(--ink-2);
+  font-weight:600;font-size:.95rem;transition:.25s;
+}
+.main-nav a:hover{background:#efe9fb;color:var(--brand)}
+.main-nav a.active{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff}
+.header-cta{
+  border:0;border-radius:999px;padding:.55rem 1.15rem;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,var(--brand),var(--brand-3));
+  box-shadow:0 8px 20px rgba(176,63,208,.28);transition:.25s;
+}
+.header-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(176,63,208,.36)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;padding:clamp(2.5rem,6vw,4.5rem) 0}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(120deg,#2a1354 0%,#5b26a8 45%,#a13fc4 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 82% 18%,rgba(240,86,140,.55),transparent 55%),
+             radial-gradient(circle at 10% 85%,rgba(115,255,214,.22),transparent 50%);
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.hero h1{font-size:clamp(1.75rem,1.2rem + 2.6vw,3.1rem);line-height:1.25;margin:.4rem 0 1rem;font-weight:800}
+.hero h1 em{font-style:normal;color:#ffd6ec}
+.hero p{color:#e6dcff;max-width:36em}
+.pill{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .9rem;border-radius:999px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+  font-size:.85rem;font-weight:600;letter-spacing:.4px;
+}
+.dot{width:8px;height:8px;border-radius:50%;background:#6ef5c0;box-shadow:0 0 0 4px rgba(110,245,192,.25);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(110,245,192,0)}}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;border-radius:999px;padding:.75rem 1.5rem;
+  font-weight:700;border:1px solid transparent;transition:.25s;
+}
+.btn-primary{background:#fff;color:var(--brand);box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2rem}
+.hero-stats div strong{display:block;font-size:1.5rem;line-height:1.2}
+.hero-stats div span{font-size:.85rem;color:#cfc2f5}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:22px;box-shadow:0 26px 60px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.22)}
+.live-badge{
+  position:absolute;left:-6px;bottom:18px;background:#fff;color:var(--ink);
+  border-radius:14px;padding:.55rem .9rem;font-size:.82rem;font-weight:700;
+  box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:.45rem;
+}
+.live-badge i{width:9px;height:9px;border-radius:50%;background:#f2335f;display:block;animation:pulse 1.6s infinite}
+
+/* ---------- sections ---------- */
+section{padding:clamp(2.6rem,5vw,4.2rem) 0}
+.section-head{max-width:46em;margin-bottom:2rem}
+.eyebrow{
+  display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:1.5px;
+  color:var(--brand);background:#efe9fb;padding:.28rem .75rem;border-radius:999px;
+}
+h2{font-size:clamp(1.4rem,1.05rem + 1.4vw,2.05rem);line-height:1.3;margin:.7rem 0 .6rem}
+.section-head p{color:var(--ink-3);margin:0}
+.muted{color:var(--ink-3)}
+
+/* filter */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between;margin-bottom:1.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);font-weight:600;
+  padding:.42rem 1rem;border-radius:999px;font-size:.88rem;transition:.22s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip.active{background:linear-gradient(135deg,var(--brand),var(--brand-2));border-color:transparent;color:#fff}
+.search-box{display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4rem .5rem .4rem .9rem}
+.search-box input{border:0;outline:none;font-size:.92rem;width:min(48vw,190px);background:transparent;color:var(--ink)}
+.search-box button{border:0;background:#efe9fb;color:var(--brand);border-radius:999px;padding:.35rem .85rem;font-weight:700;font-size:.85rem}
+.search-box button:hover{background:var(--brand);color:#fff}
+
+/* cards grid */
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fill,minmax(265px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .28s,box-shadow .28s;
+}
+.card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.card-media{position:relative}
+.card-media img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.tag{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(25,20,49,.72);color:#fff;
+  font-size:.75rem;font-weight:700;padding:.22rem .6rem;border-radius:999px;backdrop-filter:blur(4px);
+}
+.tag.hot{background:linear-gradient(135deg,#f2335f,#f0568c)}
+.card-body{padding:1rem 1.05rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{margin:0;font-size:1.03rem}
+.card-body p{margin:0;font-size:.9rem;color:var(--ink-3);flex:1}
+.meta{display:flex;gap:.8rem;font-size:.8rem;color:var(--ink-3);flex-wrap:wrap}
+.card-actions{display:flex;gap:.5rem;align-items:center;padding-top:.35rem;border-top:1px dashed var(--line);margin-top:.35rem}
+.act{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.32rem .75rem;
+  font-size:.82rem;font-weight:700;color:var(--ink-2);transition:.22s;display:inline-flex;align-items:center;gap:.35rem;
+}
+.act:hover{border-color:var(--brand-2);color:var(--brand);background:#f8f5ff}
+.act.liked{background:#ffe9f2;border-color:#f7a8c6;color:#c71f5a}
+.act.saved{background:#e8f8f1;border-color:#9fe0c5;color:var(--ok)}
+.empty{grid-column:1/-1;text-align:center;padding:2.4rem 1rem;color:var(--ink-3);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* feature split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,3.5vw,3rem);align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow-lg)}
+.checklist{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.75rem}
+.checklist li{display:flex;gap:.7rem;align-items:flex-start;color:var(--ink-2)}
+.checklist i{
+  flex:0 0 auto;width:22px;height:22px;border-radius:7px;margin-top:.22rem;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:.72rem;font-style:normal;font-weight:800;
+}
+
+/* numbers */
+.stat-band{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
+.stat-card{
+  background:linear-gradient(160deg,#fff,#f4efff);border:1px solid var(--line);
+  border-radius:var(--radius);padding:1.3rem;text-align:center;box-shadow:var(--shadow);
+}
+.stat-card b{display:block;font-size:clamp(1.5rem,1.2rem + 1vw,2rem);color:var(--brand);line-height:1.2}
+.stat-card span{font-size:.88rem;color:var(--ink-3)}
+
+/* news */
+.news{display:grid;grid-template-columns:1.15fr .85fr;gap:1.4rem}
+.news-main{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.news-main img{aspect-ratio:16/9;object-fit:cover}
+.news-main div{padding:1.2rem 1.3rem 1.4rem}
+.news-main h3{margin:.4rem 0 .6rem;font-size:1.15rem}
+.news-list{display:grid;gap:.9rem}
+.news-item{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem;
+  box-shadow:0 6px 18px rgba(70,40,150,.06);transition:.25s;
+}
+.news-item:hover{border-color:var(--brand-2);transform:translateX(4px)}
+.news-item h3{margin:.2rem 0 .35rem;font-size:.98rem}
+.news-item p{margin:0;font-size:.86rem;color:var(--ink-3)}
+.date{font-size:.78rem;font-weight:700;color:var(--brand);letter-spacing:.5px}
+
+/* faq */
+.faq{display:grid;gap:.8rem;max-width:900px;margin:0 auto}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(70,40,150,.06)}
+.faq-q{
+  width:100%;text-align:left;border:0;background:#fff;padding:1rem 1.15rem;font-weight:700;
+  font-size:.98rem;display:flex;justify-content:space-between;gap:1rem;align-items:center;color:var(--ink);
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q .sign{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:#efe9fb;color:var(--brand);display:grid;place-items:center;font-weight:800;transition:.25s}
+.faq-item.open .faq-q .sign{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;color:var(--ink-2);font-size:.92rem}
+.faq-a p{margin:0;padding:0 1.15rem 1.1rem}
+.faq-item.open .faq-a{max-height:320px}
+
+/* comment / activity */
+.comments{display:grid;gap:.9rem}
+.comment{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;box-shadow:0 6px 18px rgba(70,40,150,.06)}
+.comment-top{display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-3));color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.comment-top b{font-size:.92rem}
+.comment-top span{font-size:.78rem;color:var(--ink-3)}
+.comment p{margin:.1rem 0 .6rem;font-size:.9rem;color:var(--ink-2)}
+
+/* cta */
+.cta-band{
+  background:linear-gradient(120deg,#2a1354,#6b2fd6 55%,#c43e9a);
+  border-radius:22px;color:#fff;padding:clamp(1.8rem,4vw,3rem);display:grid;
+  grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;box-shadow:var(--shadow-lg);
+}
+.cta-band h2{margin-top:0}
+.cta-band p{color:#e3d8ff;margin-top:0}
+.cta-form{display:flex;gap:.6rem;flex-wrap:wrap}
+.cta-form input{
+  flex:1 1 180px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);
+  border-radius:999px;padding:.75rem 1.1rem;color:#fff;font-size:.92rem;outline:none;
+}
+.cta-form input::placeholder{color:#d8cbf7}
+.cta-form input:focus{border-color:#fff;background:rgba(255,255,255,.22)}
+.cta-form button{border:0;border-radius:999px;padding:.75rem 1.4rem;font-weight:800;background:#fff;color:var(--brand)}
+.form-hint{font-size:.82rem;color:#cfc2f5;margin-top:.6rem;min-height:1.2em}
+
+/* footer */
+.site-footer{background:#191431;color:#c9c2de;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:.98rem;margin:0 0 .8rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;font-size:.88rem}
+.site-footer a:hover{color:#fff;text-decoration:underline}
+.site-footer p{font-size:.88rem;line-height:1.8}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.82rem;color:#9c94b8;
+}
+
+/* toast & back to top */
+.toast{
+  position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#191431;color:#fff;padding:.65rem 1.1rem;border-radius:999px;font-size:.88rem;font-weight:600;
+  z-index:80;box-shadow:var(--shadow-lg);transition:.3s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.back-top{
+  position:fixed;right:max(3vw,14px);bottom:18px;width:46px;height:46px;border-radius:50%;
+  border:0;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:1.05rem;
+  display:grid;place-items:center;box-shadow:0 10px 26px rgba(107,47,214,.4);
+  opacity:0;pointer-events:none;transition:.3s;z-index:70;
+}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{transform:translateY(-3px)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:2rem}
+  .news{grid-template-columns:1fr}
+  .cta-band{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .32s ease;box-shadow:var(--shadow);
+  }
+  .main-nav.open{max-height:420px}
+  .main-nav ul{flex-direction:column;align-items:stretch;padding:.6rem 4vw 1rem;gap:.25rem}
+  .main-nav a{padding:.7rem .9rem}
+  .header-cta{display:none}
+  .split{grid-template-columns:1fr}
+  .hero-stats{gap:1.1rem}
+  .logo{font-size:1.05rem}
+  .search-box input{width:44vw}
+}
+@media (max-width:480px){
+  .footer-grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .hero-actions .btn{flex:1 1 100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="媚狐直播首页">
+      <span class="logo-mark">媚</span>
+      <span class="grad">媚狐直播</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#rooms" class="active">直播间</a></li>
+        <li><a href="#features">平台特色</a></li>
+        <li><a href="#rank">主播榜单</a></li>
+        <li><a href="#news">活动资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">主播入驻</a></li>
+      </ul>
+    </nav>
+    <button class="header-cta" id="headerCta" type="button">进入直播间</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="pill"><i class="dot"></i> 每晚 20:00 黄金档 · 实时在线</span>
+        <h1>媚狐直播，让每一场<em>才艺互动</em>都有回应</h1>
+        <p>媚狐直播是一家专注才艺与生活分享的互动直播平台。从声咖翻唱、舞蹈编排到脱口秀与手作教学，每个直播间都由创作者亲自运营，观众可以弹幕点歌、连麦互动、为喜欢的主播点亮关注，在轻松的氛围里找到属于自己的晚间时长。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#rooms">浏览热门直播间</a>
+          <a class="btn btn-ghost" href="#join">了解主播入驻</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>2,400+</strong><span>在播主播</span></div>
+          <div><strong>86万</strong><span>月活跃观众</span></div>
+          <div><strong>4.9 分</strong><span>应用商店评分</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1598387993281-cecf8b71a8f8?auto=format&fit=crop&w=900&q=70" alt="媚狐直播主播使用专业麦克风进行才艺直播的画面" width="900" height="640" loading="eager">
+        <div class="live-badge"><i></i> 正在直播 · 声咖专场</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 直播间筛选 -->
+  <section id="rooms">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">LIVE ROOMS</span>
+        <h2>媚狐直播热门直播间</h2>
+        <p>按才艺标签筛选，或直接搜索主播昵称与房间主题，找到当下正在直播的内容。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" id="chips" role="tablist" aria-label="直播间分类筛选">
+          <button class="chip active" data-cat="all" role="tab" aria-selected="true">全部</button>
+          <button class="chip" data-cat="唱歌" role="tab" aria-selected="false">唱歌</button>
+          <button class="chip" data-cat="舞蹈" role="tab" aria-selected="false">舞蹈</button>
+          <button class="chip" data-cat="脱口秀" role="tab" aria-selected="false">脱口秀</button>
+          <button class="chip" data-cat="手作" role="tab" aria-selected="false">手作</button>
+          <button class="chip" data-cat="聊天" role="tab" aria-selected="false">聊天</button>
+        </div>
+        <div class="search-box">
+          <input type="search" id="roomSearch" placeholder="搜索主播或直播间主题" aria-label="搜索直播间">
+          <button type="button" id="searchBtn">搜索</button>
+        </div>
+      </div>
+
+      <div class="grid" id="roomGrid">
+        <article class="card" data-cat="唱歌" data-name="林小鹿 民谣弹唱夜">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=700&q=70" alt="主播林小鹿在媚狐直播间进行民谣弹唱" loading="lazy" width="700" height="440">
+            <span class="tag hot">热门</span>
+          </div>
+          <div class="card-body">
+            <h3>林小鹿 · 民谣弹唱夜</h3>
+            <p>木吉他自弹自唱，支持弹幕点歌，主打治愈系民谣与城市民谣翻唱。</p>
+            <div class="meta"><span>唱歌</span><span>在线 3,120</span><span>20:00 开播</span></div>
+            <div class="card-actions">
+              <button class="act like" type="button" aria-pressed="false">♡ <span class="num">1284</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="舞蹈" data-name="阿青 爵士编舞教学">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=70" alt="主播阿青在媚狐直播的舞蹈教室演示爵士编舞动作" loading="lazy" width="700" height="440">
+            <span class="tag">舞蹈</span>
+          </div>
+          <div class="card-body">
+            <h3>阿青 · 爵士编舞教学</h3>
+            <p>零基础也能跟上的分解动作，每场最后十分钟开放连麦点评。</p>
+            <div class="meta"><span>舞蹈</span><span>在线 2,460</span><span>20:30 开播</span></div>
+            <div class="card-actions">
+              <button class="act like" type="button" aria-pressed="false">♡ <span class="num">962</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="脱口秀" data-name="大宇 今晚开麦">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=700&q=70" alt="主播大宇在媚狐直播的脱口秀直播间对着麦克风讲段子" loading="lazy" width="700" height="440">
+            <span class="tag hot">话题</span>
+          </div>
+          <div class="card-body">
+            <h3>大宇 · 今晚开麦吐槽大会</h3>
+            <p>生活段子与弹幕互动吐槽结合，观众投稿话题现场即兴回应。</p>
+            <div class="meta"><span>脱口秀</span><span>在线 4,050</span><span>21:00 开播</span></div>
+            <div class="card-actions">
+              <button class="act like" type="button" aria-pressed="false">♡ <span class="num">2103</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="手作" data-name="桃桃 手作小课堂">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?auto=format&fit=crop&w=700&q=70" alt="主播桃桃在媚狐直播间展示手作饰品制作过程" loading="lazy" width="700" height="440">
+            <span class="tag">手作</span>
+          </div>
+          <div class="card-body">
+            <h3>桃桃 · 手作小课堂</h3>
+            <p>从串珠到黏土首饰，镜头俯拍全程展示，材料清单每场同步公布。</p>
+            <div class="meta"><span>手作</span><span>在线 1,380</span><span>19:30 开播</span></div>
+            <div class="card-actions">
+              <button class="act like" type="button" aria-pressed="false">♡ <span class="num">734</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="聊天" data-name="阿宁 深夜语音房">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=700&q=70" alt="媚狐直播深夜语音房中的听众正在与主播连麦聊天" loading="lazy" width="700" height="440">
+            <span class="tag">连麦</span>
+          </div>
+          <div class="card-body">
+            <h3>阿宁 · 深夜语音房</h3>
+            <p>温暖陪伴型语音房，支持排队连麦，聊聊城市生活与通勤小事。</p>
+            <div class="meta"><span>聊天</span><span>在线 2,900</span><span>22:00 开播</span></div>
+            <div class="card-actions">
+              <button class="act like" type="button" aria-pressed="false">♡ <span class="num">1567</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="唱歌" data-name="苏晚 情歌专场">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=700&q=70" alt="主播苏晚在媚狐直播的情歌专场演唱中" loading="lazy" width="700" height="440">
+            <span class="tag">声咖</span>
+          </div>
+          <div class="card-body">
+            <h3>苏晚 · 情歌专场</h3>
+            <p>专业声乐背景，每周固定场次，翻唱清单由观众投票决定。</p>
+            <div class="meta"><span>唱歌</span><span>在线 3,540</span><span>21:30 开播</span></div>
+            <div class="card-actions">
+              <button class="act like" type="button" aria-pressed="false">♡ <span class="num">1876</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 平台特色 -->
+  <section id="features">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">WHY MEIHU</span>
+        <h2>媚狐直播的三个坚持</h2>
+        <p class="muted">平台不追求喧闹的竞速，而是把注意力放回内容本身：清晰的画面、稳定的推流、可预期的推荐机制，以及一套对创作者友好的分成与成长体系。</p>
+        <ul class="checklist">
+          <li><i>1</i><span><b>高清稳定的技术底座</b>：自适应码率与智能补帧，弱网环境下依旧保持画面流畅，移动端与桌面端体验一致。</span></li>
+          <li><i>2</i><span><b>创作者优先的成长路径</b>：新人主播拥有独立成长通道，开播时长、观众留存与互动质量共同决定推荐权重。</span></li>
+          <li><i>3</i><span><b>内容审核与社区秩序</b>：全天候人工加算法双重巡查，违规行为快速处置，让直播间氛围始终友善可控。</span></li>
+        </ul>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1616763355548-1b606f439f86?auto=format&fit=crop&w=900&q=70" alt="媚狐直播内容运营团队在导播间监控多个直播间画面质量" width="900" height="640" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- 榜单数据 -->
+  <section id="rank">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">DATA & RANK</span>
+        <h2>媚狐直播本周人气数据</h2>
+        <p>数据统计周期为近七日，用于展示平台整体活跃度与创作者成长情况。</p>
+      </div>
+      <div class="stat-band">
+        <div class="stat-card"><b>1.42亿</b><span>周累计观看人次</span></div>
+        <div class="stat-card"><b>38分钟</b><span>人均单次观看时长</span></div>
+        <div class="stat-card"><b>2,400+</b><span>认证在播主播</span></div>
+        <div class="stat-card"><b>96.4%</b><span>推流稳定成功率</span></div>
+      </div>
+      <div class="split" style="margin-top:2.4rem">
+        <div>
+          <h3>本周声咖榜 · 前三</h3>
+          <ul class="checklist">
+            <li><i>冠</i><span><b>苏晚</b> — 情歌专场连续四场满员，弹幕点歌命中率 91%。</span></li>
+            <li><i>亚</i><span><b>林小鹿</b> — 民谣弹唱夜新增关注 1.8 万，回访观众占比提升 26%。</span></li>
+            <li><i>季</i><span><b>大宇</b> — 脱口秀话题专场观众平均停留 42 分钟，为平台最长。</span></li>
+          </ul>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=900&q=70" alt="媚狐直播榜单现场调音台与舞台灯光的工作场景" width="900" height="640" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 活动资讯 -->
+  <section id="news">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">NEWS</span>
+        <h2>媚狐直播活动资讯</h2>
+        <p>平台动态、活动公告与创作指南，帮助观众与主播同步了解最新安排。</p>
+      </div>
+      <div class="news">
+        <article class="news-main">
+          <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=70" alt="媚狐直播年度才艺盛典的舞台灯光与观众席现场" width="900" height="500" loading="lazy">
+          <div>
+            <span class="date">2026-12-18</span>
+            <h3>媚狐直播年度才艺盛典启动报名</h3>
+            <p>本届盛典面向全平台才艺主播开放声乐、舞蹈、语言与手作四大赛道，报名通道将持续至 2027 年 1 月 20 日。赛事分初选直播赛、复选连麦赛与线下决赛三个阶段，评审由平台内容团队与往届人气主播共同担任，总分由现场表现与观众互动数据各占一半。</p>
+          </div>
+        </article>
+        <div class="news-list">
+          <article class="news-item">
+            <span class="date">2026-12-12</span>
+            <h3>深夜语音房新增排队连麦功能</h3>
+            <p>观众可提前预约连麦顺序，房间公告同步显示当前排位，减少等待期间的空档。</p>
+          </article>
+          <article class="news-item">
+            <span class="date">2026-12-05</span>
+            <h3>手作类直播间上线俯拍视角模板</h3>
+            <p>一键切换桌面俯拍机位，配合材料清单图层，教学类直播画面更规整清晰。</p>
+          </article>
+          <article class="news-item">
+            <span class="date">2026-11-28</span>
+            <h3>新人主播成长通道第二期开放</h3>
+            <p>完成开播任务即可获得推荐位曝光与运营一对一答疑，首月分成比例同步上调。</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 观众反馈 -->
+  <section id="voice">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">VOICE</span>
+        <h2>观众怎么评价媚狐直播</h2>
+        <p>来自近期真实观看反馈的整理，涵盖画面体验、互动方式与直播间氛围。</p>
+      </div>
+      <div class="comments">
+        <div class="comment">
+          <div class="comment-top"><span class="avatar">橙</span><b>橙子不加冰</b><span>· 观看 214 场</span></div>
+          <p>喜欢媚狐直播的点歌方式，打在弹幕里就会被主播念到，深夜听民谣弹唱特别解压。</p>
+        </div>
+        <div class="comment">
+          <div class="comment-top"><span class="avatar">周</span><b>周一困困</b><span>· 观看 96 场</span></div>
+          <p>舞蹈教学直播的分解动作很细，镜头切换也跟得上，手机上看得清楚，回家跟着练很方便。</p>
+        </div>
+        <div class="comment">
+          <div class="comment-top"><span class="avatar">K</span><b>K先生的猫</b><span>· 观看 58 场</span></div>
+          <p>脱口秀场次的弹幕互动节奏很好，主播会挑话题回应，不会冷场，适合通勤路上听。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于媚狐直播的常见问题</h2>
+        <p>点击问题即可展开查看详细说明。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">媚狐直播支持哪些设备观看？<span class="sign">+</span></button>
+          <div class="faq-a"><p>媚狐直播支持安卓与 iOS 客户端，也提供完整网页版。网页端无需安装即可进入直播间，支持横竖屏切换与弹幕互动，弱网环境下会自动降低码率以保证画面连续。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">观众可以申请连麦吗？<span class="sign">+</span></button>
+          <div class="faq-a"><p>可以。语音房与部分才艺直播间开放连麦排队，观众点击连麦按钮即可进入队列，房间公告会实时显示排位。主播有权选择是否接通，连麦过程中请保持环境安静、避免长时间静音。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何成为媚狐直播的认证主播？<span class="sign">+</span></button>
+          <div class="faq-a"><p>在客户端进入主播中心提交实名信息与才艺方向，完成一次试播考核即可开通直播间。审核重点包括内容合规性、画面与声音质量以及互动意愿，通过后可进入新人成长通道获取推荐曝光。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">直播间遇到违规内容怎么处理？<span class="sign">+</span></button>
+          <div class="faq-a"><p>直播间右下角提供举报入口，提交后由审核团队介入核查。媚狐直播实行全天候巡查机制，确认违规的账号将被限制开播或永久封禁，观众也可通过客服通道补充说明。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">开播时间可以自行安排吗？<span class="sign">+</span></button>
+          <div class="faq-a"><p>可以。主播可自由设定常用开播时间并在主页展示，平台建议保持相对固定的开播节奏，有助于培养观众回访习惯；如需临时调整，可在直播间公告中提前说明。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 入驻 CTA -->
+  <section id="join">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>加入媚狐直播，开启你的第一场直播</h2>
+          <p>无论你是擅长唱歌、舞蹈、语言还是手作，都可以在这里找到属于自己的观众。留下联系方式，运营团队将在两个工作日内与你沟通开播安排。</p>
+        </div>
+        <div>
+          <form class="cta-form" id="joinForm" novalidate>
+            <input type="text" id="joinName" placeholder="你的昵称或直播主题" aria-label="昵称或直播主题">
+            <input type="email" id="joinMail" placeholder="联系邮箱" aria-label="联系邮箱">
+            <button type="submit">提交入驻意向</button>
+          </form>
+          <p class="form-hint" id="joinHint" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>媚狐直播</h3>
+        <p>媚狐直播是专注才艺互动与生活分享的直播平台，持续为创作者提供稳定的技术支撑与公平的成长环境，让每一位观众都能找到自己喜欢的直播间。</p>
+      </div>
+      <div>
+        <h3>快速入口</h3>
+        <ul>
+          <li><a href="#rooms">热门直播间</a></li>
+          <li><a href="#rank">主播榜单</a></li>
+          <li><a href="#news">活动资讯</a></li>
+          <li><a href="#join">主播入驻</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>帮助中心</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#features">平台特色</a></li>
+          <li><a href="#voice">观众反馈</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>社区公约</h3>
+        <ul>
+          <li>内容合规与审核说明</li>
+          <li>直播间互动礼仪</li>
+          <li>举报与申诉通道</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 媚狐直播 · 保留所有权利</span>
+      <span>更新日期：2026年12月24日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="back-top" id="backTop" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"媚狐直播",
+      "url":"https://www.meihulive.example/",
+      "inLanguage":"zh-CN",
+      "description":"媚狐直播是专注才艺互动的生活娱乐直播平台，提供高清直播间、主播榜单、活动资讯与粉丝互动玩法。"
+    },
+    {
+      "@type":"Organization",
+      "name":"媚狐直播",
+      "url":"https://www.meihulive.example/",
+      "description":"媚狐直播专注才艺与生活分享的互动直播服务。"
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2000);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      mainNav.querySelectorAll('a').forEach(function(x){ x.classList.remove('active'); });
+      a.classList.add('active');
+    });
+  });
+
+  /* 顶栏 CTA */
+  document.getElementById('headerCta').addEventListener('click', function(){
+    document.getElementById('rooms').scrollIntoView({behavior:'smooth'});
+    toast('已定位到热门直播间');
+  });
+
+  /* 分类筛选 + 搜索 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#roomGrid .card'));
+  var grid = document.getElementById('roomGrid');
+  var currentCat = 'all';
+  var searchInput = document.getElementById('roomSearch');
+
+  function render(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = (currentCat === 'all') || card.dataset.cat === currentCat;
+      var nameOk = !kw || card.dataset.name.toLowerCase().indexOf(kw) > -1 || card.textContent.toLowerCase().indexOf(kw) > -1;
+      var show = catOk && nameOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    var empty = document.getElementById('emptyTip');
+    if(visible === 0){
+      if(!empty){
+        empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.id = 'emptyTip';
+        empty.textContent = '没有找到匹配的直播间，试试其他关键词或切换分类。';
+        grid.appendChild(empty);
+      }
+    } else if(empty){
+      empty.remove();
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); c.setAttribute('aria-selected','false'); });
+      chip.classList.add('active');
+      chip.setAttribute('aria-selected','true');
+      currentCat = chip.dataset.cat;
+      render();
+    });
+  });
+
+  document.getElementById('searchBtn').addEventListener('click', function(){
+    render();
+    toast(searchInput.value.trim() ? '已按“' + searchInput.value.trim() + '”筛选' : '已显示全部直播间');
+  });
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); render(); toast('筛选结果已更新'); }
+  });
+  searchInput.addEventListener('input', render);
+
+  /* 点赞 / 收藏 */
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var active = btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      var num = btn.querySelector('.num');
+      var val = parseInt(num.textContent.replace(/,/g,''), 10);
+      num.textContent = active ? (val + 1).toLocaleString('en-US') : (val - 1).toLocaleString('en-US');
+      btn.firstChild.nodeValue = active ? '♥ ' : '♡ ';
+      toast(active ? '已为该直播间点赞' : '已取消点赞');
+    });
+  });
+
+  document.querySelectorAll('.act.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var active = btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.textContent = active ? '★ 已收藏' : '☆ 收藏';
+      toast(active ? '已加入我的收藏' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('#faqList .faq-item').forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 入驻表单 */
+  var joinForm = document.getElementById('joinForm');
+  var joinHint = document.getElementById('joinHint');
+  joinForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('joinName').value.trim();
+    var mail = document.getElementById('joinMail').value.trim();
+    if(!name){
+      joinHint.textContent = '请先填写昵称或直播主题。';
+      document.getElementById('joinName').focus();
+      return;
+    }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){
+      joinHint.textContent = '请填写有效的联系邮箱，便于运营团队回复。';
+      document.getElementById('joinMail').focus();
+      return;
+    }
+    joinHint.textContent = '提交成功，感谢参与媚狐直播主播入驻计划，我们会尽快与您联系。';
+    joinForm.reset();
+    toast('入驻意向已提交');
+  });
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 400){ backTop.classList.add('show'); }
+    else { backTop.classList.remove('show'); }
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
